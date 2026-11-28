@@ -88,6 +88,7 @@
     </section>
   </div>
 
+  <script src="config.js"></script>
   <script>
     document.getElementById("form-checkout").addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -105,7 +106,7 @@
       resultado.style.display = "block";
 
       try {
-        const resp = await fetch("http://localhost:3333/payments/checkout", {
+        const resp = await fetch(window.API_URL + "/payments/checkout", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(corpo),
@@ -119,7 +120,7 @@
           resultado.style.borderColor = "#fecaca";
         }
       } catch (err) {
-        resultado.innerHTML = "<strong>Não foi possível conectar à API.</strong><br>Certifique-se de que a API está rodando em http://localhost:3333<br><small>" + err.message + "</small>";
+        resultado.innerHTML = "<strong>Não foi possível conectar à API.</strong><br>API configurada: " + (window.API_URL || "não definida") + "<br><small>" + err.message + "</small>";
         resultado.style.background = "#fef2f2";
         resultado.style.borderColor = "#fecaca";
       }
