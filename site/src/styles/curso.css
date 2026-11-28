@@ -1,0 +1,6 @@
+.container { max-width: 800px; margin: 0 auto; padding: 2rem; font-family: system-ui, sans-serif; }
+.token-form { margin: 2rem 0; padding: 1.5rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; }
+.token-form input { padding: 0.6rem; width: 70%; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 1rem; }
+.token-form button { padding: 0.6rem 1.2rem; background: #22d3ee; color: #000; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; margin-left: 0.5rem; }
+.token-form button:hover { background: #67e8f9; }
+#resultado-token { margin-top: 1rem; padding: 1rem; border-radius: 6px; display: none; }

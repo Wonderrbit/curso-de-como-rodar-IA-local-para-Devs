@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Área do Aluno - IA Local para Devs</title>
+  <style>
+    .container { max-width: 800px; margin: 0 auto; padding: 2rem; font-family: system-ui, sans-serif; }
+    .token-form { margin: 2rem 0; padding: 1.5rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; }
+    .token-form input { padding: 0.6rem; width: 70%; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 1rem; }
+    .token-form button { padding: 0.6rem 1.2rem; background: #22d3ee; color: #000; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; margin-left: 0.5rem; }
+    .token-form button:hover { background: #67e8f9; }
+    #resultado-token { margin-top: 1rem; padding: 1rem; border-radius: 6px; display: none; }
+    .modulos { margin: 2rem 0; }
+    .modulos h2 { border-bottom: 2px solid #0f172a; padding-bottom: 0.5rem; }
+    ul { list-style: none; padding: 0; }
+    li { padding: 0.4rem 0; border-bottom: 1px solid #e2e8f0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Área do Aluno</h1>
+    <p>Conteúdo do curso IA Local para Devs</p>
+
+    <div class="token-form">
+      <h3>Acessar conteúdo do módulo</h3>
+      <input type="text" id="token" placeholder="Cole seu token de acesso" />
+      <button id="btn-validar">Validar acesso</button>
+      <div id="resultado-token"></div>
+    </div>
+
+    <div class="modulos">
+      <h2>Módulos disponíveis</h2>
+      <ul>
+        <li><strong>M0</strong> · Mapa do território · 1h</li>
+        <li><strong>M1</strong> · Hardware e escolha de modelo · 1h</li>
+        <li><strong>M2</strong> · Instalar e rodar (Ollama + llama.cpp) · 2h</li>
+        <li><strong>M3</strong> · Arquitetura de app com IA local · 2h</li>
+        <li><strong>M4</strong> · Saída estruturada e autonomia com Zod · 2h</li>
+        <li><strong>M5</strong> · MCP: servidor com TypeScript + Zod · 2h</li>
+        <li><strong>M6</strong> · RAG com chunks atômicos + contextual retrieval · 3h</li>
+        <li><strong>M7</strong> · Fine-tuning: LoRA/QLoRA, GGUF, Ollama · 3h</li>
+        <li><strong>M8</strong> · Segurança e qualidade · 2h</li>
+        <li><strong>M9</strong> · Produção: Docker, monitoramento · 2h</li>
+        <li><strong>M10</strong> · Projeto final: assistente 100% offline · 4h</li>
+      </ul>
+      <p><a href="index.html">Voltar para a página de vendas</a></p>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("btn-validar").addEventListener("click", async () => {
+      const token = document.getElementById("token").value;
+      const resultado = document.getElementById("resultado-token");
+      resultado.style.display = "block";
+
+      try {
+        const resp = await fetch("http://localhost:3333/access/validate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ token }),
+        });
+        const dados = await resp.json();
+        if (dados.valido) {
+          resultado.innerHTML = "<strong>✅ Acesso válido!</strong> Aluno: " + dados.alunoId;
+          resultado.style.background = "#f0fdf4";
+          resultado.style.borderColor = "#86efac";
+        } else {
+          resultado.innerHTML = "<strong>❌ Token inválido, expirado ou revogado.</strong>";
+          resultado.style.background = "#fef2f2";
+          resultado.style.borderColor = "#fecaca";
+        }
+      } catch (err) {
+        resultado.innerHTML = "<strong>Não foi possível conectar à API.</strong><br>Certifique-se de que a API está rodando em http://localhost:3333<br><small>" + err.message + "</small>";
+        resultado.style.background = "#fef2f2";
+        resultado.style.borderColor = "#fecaca";
+      }
+    });
+  </script>
+</body>
+</html>

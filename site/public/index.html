@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IA Local para Devs</title>
+  <style>
+    .container { max-width: 800px; margin: 0 auto; padding: 2rem; font-family: system-ui, sans-serif; }
+    .hero { text-align: center; padding: 3rem 0; background: #0f172a; color: #fff; border-radius: 12px; }
+    .hero h1 { font-size: 2.5rem; margin: 0 0 1rem; }
+    .subtitulo { font-size: 1.1rem; opacity: 0.9; }
+    .preco { margin: 1.5rem 0; }
+    .valor { font-size: 2rem; font-weight: bold; color: #22d3ee; }
+    .btn { background: #22d3ee; color: #000; border: none; padding: 0.8rem 1.5rem; font-size: 1rem; font-weight: bold; border-radius: 6px; cursor: pointer; }
+    .btn:hover { background: #67e8f9; }
+    .modulos, .oferta, .checkout { margin: 2rem 0; }
+    .modulos h2, .oferta h2, .checkout h2 { border-bottom: 2px solid #0f172a; padding-bottom: 0.5rem; }
+    ul { list-style: none; padding: 0; }
+    li { padding: 0.4rem 0; border-bottom: 1px solid #e2e8f0; }
+    form { display: grid; gap: 1rem; max-width: 500px; }
+    label { font-weight: 600; }
+    input, select { padding: 0.6rem; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 1rem; }
+    #resultado-checkout { margin-top: 1rem; padding: 1rem; background: #f0fdf4; border: 1px solid #86efac; border-radius: 6px; display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="hero">
+      <h1>IA Local para Devs</h1>
+      <p class="subtitulo">O curso MASTIGADO para devs que nunca rodaram IA local. Copia, cola, roda e funciona. Zero "exercício para o leitor".</p>
+      <div class="preco">
+        <span class="valor">R$ 197,00</span>
+        <button class="btn">Comprar agora (Pix / Boleto / Cartão)</button>
+      </div>
+    </section>
+
+    <section class="modulos">
+      <h2>Currículo (10 módulos · 24h no total)</h2>
+      <ul>
+        <li><strong>M0</strong> · Mapa do território · 1h</li>
+        <li><strong>M1</strong> · Hardware e escolha de modelo · 1h</li>
+        <li><strong>M2</strong> · Instalar e rodar (Ollama + llama.cpp) · 2h</li>
+        <li><strong>M3</strong> · Arquitetura de app com IA local · 2h</li>
+        <li><strong>M4</strong> · Saída estruturada e autonomia com Zod · 2h</li>
+        <li><strong>M5</strong> · MCP: servidor com TypeScript + Zod · 2h</li>
+        <li><strong>M6</strong> · RAG com chunks atômicos + contextual retrieval · 3h</li>
+        <li><strong>M7</strong> · Fine-tuning: LoRA/QLoRA, GGUF, Ollama · 3h</li>
+        <li><strong>M8</strong> · Segurança e qualidade · 2h</li>
+        <li><strong>M9</strong> · Produção: Docker, monitoramento · 2h</li>
+        <li><strong>M10</strong> · Projeto final: assistente 100% offline · 4h</li>
+      </ul>
+    </section>
+
+    <section class="oferta">
+      <h2>Oferta</h2>
+      <p>Acesso vitalício a todos os módulos, labs prontos com testes automatizados, e suporte para rodar tudo offline.</p>
+      <ul>
+        <li>✅ 10 módulos MASTIGADOS</li>
+        <li>✅ Labs prontos: copia, cola, roda e funciona</li>
+        <li>✅ Testes automatizados em cada lab</li>
+        <li>✅ 100% offline após baixar os modelos</li>
+        <li>✅ Certificado de conclusão</li>
+      </ul>
+    </section>
+
+    <section class="checkout" id="checkout">
+      <h2>Inscrição</h2>
+      <p>Após a confirmação do pagamento (via Asaas), você recebe um token de acesso por e-mail.</p>
+      <form id="form-checkout">
+        <label>Nome</label>
+        <input type="text" name="nome" required />
+        <label>E-mail</label>
+        <input type="email" name="email" required />
+        <label>Plano</label>
+        <select name="plano">
+          <option value="basico">Básico - R$ 99,00 (acesso a módulos e labs)</option>
+          <option value="premium">Premium - R$ 197,00 (acesso a todos os módulos e labs)</option>
+        </select>
+        <label>Forma de pagamento</label>
+        <select name="billingType">
+          <option value="PIX">PIX</option>
+          <option value="BOLETO">Boleto</option>
+          <option value="CREDIT_CARD">Cartão de crédito</option>
+        </select>
+        <button type="submit" class="btn">Criar cobrança</button>
+      </form>
+      <div id="resultado-checkout"></div>
+    </section>
+  </div>
+
+  <script>
+    document.getElementById("form-checkout").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const form = e.target;
+      const formData = new FormData(form);
+      const corpo = {
+        plano: formData.get("plano"),
+        nome: formData.get("nome"),
+        email: formData.get("email"),
+        cpf: formData.get("cpf") || "",
+        billingType: formData.get("billingType"),
+      };
+
+      const resultado = document.getElementById("resultado-checkout");
+      resultado.style.display = "block";
+
+      try {
+        const resp = await fetch("http://localhost:3333/payments/checkout", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(corpo),
+        });
+        const dados = await resp.json();
+        if (dados.pixQrCodeLink) {
+          resultado.innerHTML = "<strong>Cobrança criada!</strong><br>Status: " + dados.status + "<br>Valor: R$ " + dados.valor + "<br><a href=\"" + dados.pixQrCodeLink + "\" target=\"_blank\">Pagar via Pix</a><br><small>Guarde o cobrancaId: " + dados.cobrancaId + "</small>";
+        } else {
+          resultado.innerHTML = "<strong>Erro:</strong> " + JSON.stringify(dados);
+          resultado.style.background = "#fef2f2";
+          resultado.style.borderColor = "#fecaca";
+        }
+      } catch (err) {
+        resultado.innerHTML = "<strong>Não foi possível conectar à API.</strong><br>Certifique-se de que a API está rodando em http://localhost:3333<br><small>" + err.message + "</small>";
+        resultado.style.background = "#fef2f2";
+        resultado.style.borderColor = "#fecaca";
+      }
+    });
+  </script>
+</body>
+</html>
