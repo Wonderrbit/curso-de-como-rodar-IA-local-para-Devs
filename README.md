@@ -19,15 +19,81 @@ Curso pago MASTIGADO para devs que nunca rodaram IA local. Cada módulo: objetiv
 | M10 | Projeto final: assistente local com RAG + MCP + agente Zod, 100% offline | 4h | assistente-final |
 
 ## Como rodar tudo em 10 minutos
-1. `git clone` este repositório
-2. `cp .env.example .env` e preencha a chave Asaas
-3. `pnpm install` (raiz)
-4. `pnpm --filter api dev` (ou `docker compose up`)
-5. Acesse `http://localhost:3333/health`
 
-Ver README de cada lab para instruções específicas.
-
-## Pré-requisitos
+### Pré-requisitos
 - Node 20+
 - pnpm 9+
-- Docker (opcional, para `docker compose up`)
+- Docker (opcional, alternativa ao pnpm)
+
+### Opção A: Docker (mais rápido)
+```bash
+# 1. Clone o repositório
+git clone https://github.com/Wonderrbit/curso-de-como-rodar-IA-local-para-Devs.git
+cd curso-de-como-rodar-IA-local-para-Devs
+
+# 2. Configure as variáveis de ambiente
+cp .env.example .env
+# Edite o .env e preencha ASAAS_API_KEY e ASAAS_WEBHOOK_TOKEN
+
+# 3. Suba a API + Ollama
+docker compose up -d
+
+# 4. Verifique que a API está no ar
+curl http://localhost:3333/health
+# Retorno esperado: {"status":"ok"}
+```
+
+### Opção B: pnpm (sem Docker)
+```bash
+# 1. Clone o repositório
+git clone https://github.com/Wonderbbit/curso-de-como-rodar-IA-local-para-Devs.git
+cd curso-de-como-rodar-IA-local-para-Devs
+
+# 2. Configure as variáveis de ambiente
+cp .env.example .env
+# Edite o .env e preencha ASAAS_API_KEY e ASAAS_WEBHOOK_TOKEN
+
+# 3. Instale dependências
+pnpm install
+
+# 4. Rode a API
+pnpm --filter api dev
+
+# 5. Verifique que a API está no ar
+curl http://localhost:3333/health
+# Retorno esperado: {"status":"ok"}
+```
+
+### Opção C: Site (página de vendas + área do aluno)
+O site estático está em `site/public/` e pode ser servido por qualquer servidor estático:
+```bash
+cd site
+# Sirva a pasta public/ com qualquer servidor, ex.:
+npx serve public/
+# Acesse http://localhost:3000
+```
+
+## Verificações rápidas
+
+| O que testar | Comando | Retorno esperado |
+|--------------|---------|------------------|
+| API online | `curl http://localhost:3333/health` | `{"status":"ok"}` |
+| Criar cobrança | `curl -X POST http://localhost:3333/payments/checkout -H "Content-Type: application/json" -d '{"plano":"basico","nome":"João","email":"joao@exemplo.com","billingType":"PIX"}'` | JSON com `asaasPaymentId` |
+| Validar token | `curl -X POST http://localhost:3333/access/validate -H "Content-Type: application/json" -d '{"token":"SEU_TOKEN"}'` | `{"valido":true}` |
+
+## Testes
+```bash
+# Testes da API
+pnpm --filter api test
+
+# Testes de cada lab
+cd labs/m0-check-hardware && pnpm test
+cd labs/m1-modelo-escolha && pnpm test
+# ... repita para m2-m10
+```
+
+## PENDENCIAS
+Veja `docs/PENDENCIAS.md` para itens que requerem chave Asaas real, GPU/Ollama ou revisão final.
+
+## Checklist de go-live
+Veja a seção correspondente em `docs/PENDENCIAS.md` (Asaas produção, domínio, termos, LGPD).
