@@ -1,0 +1,10 @@
+{
+  "name": "@ia-local/lab-m6-rag-atomico",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node rag.js",
+    "test": "node rag.test.js"
+  }
+}

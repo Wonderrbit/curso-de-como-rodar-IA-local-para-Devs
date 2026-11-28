@@ -1,0 +1,10 @@
+{
+  "name": "@ia-local/lab-m8-seguranca",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node seguranca.js",
+    "test": "node seguranca.test.js"
+  }
+}

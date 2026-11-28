@@ -1,0 +1,10 @@
+{
+  "name": "@ia-local/lab-m9-producao",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node producao.js",
+    "test": "node producao.test.js"
+  }
+}

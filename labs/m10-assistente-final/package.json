@@ -1,0 +1,10 @@
+{
+  "name": "@ia-local/lab-m10-assistente-final",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node assistente.js",
+    "test": "node assistente.test.js"
+  }
+}

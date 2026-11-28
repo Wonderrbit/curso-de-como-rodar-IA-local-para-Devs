@@ -1,0 +1,10 @@
+{
+  "name": "@ia-local/lab-m1-modelo-escolha",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node escolha-modelo.js",
+    "test": "node escolha-modelo.test.js"
+  }
+}

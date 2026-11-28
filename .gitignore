@@ -1,0 +1,17 @@
+.env
+.env.local
+*.env
+node_modules/
+.pnpm-store/
+dist/
+build/
+.vercel/
+.next/
+*.log
+data/*.sqlite
+data/*.sqlite-journal
+coverage/
+.nyc_output/
+.turbo/
+.DS_Store
+.vscode/

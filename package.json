@@ -1,0 +1,9 @@
+{
+  "name": "ia-local-para-devs",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "pnpm --filter api dev",
+    "test": "pnpm --filter api test && pnpm --filter site test"
+  }
+}

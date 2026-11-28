@@ -1,0 +1,10 @@
+{
+  "name": "@ia-local/lab-m7-fine-tuning",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node preparacao.js",
+    "test": "node preparacao.test.js"
+  }
+}

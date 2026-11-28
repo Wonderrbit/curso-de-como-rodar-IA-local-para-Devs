@@ -1,0 +1,10 @@
+{
+  "name": "@ia-local/lab-m0-check-hardware",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node check-hardware.js",
+    "test": "node check-hardware.test.js"
+  }
+}

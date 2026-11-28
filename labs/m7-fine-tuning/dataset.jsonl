@@ -1,0 +1,5 @@
+{"instrucao":"Explique o que é IA local em uma frase.","resposta":"IA local é rodar modelos de inteligência artificial no seu próprio computador, sem enviar dados para a nuvem."}
+{"instrucao":"Qual modelo recomenda para programação?","resposta":"Recomendo deepseek-coder:6.7b ou qwen2.5-coder:7b com quantização Q4_K_M."}
+{"instrucao":"Como faço para baixar um modelo no Ollama?","resposta":"Use o comando 'ollama pull <nome-do-modelo>', por exemplo: ollama pull llama3.1:8b."}
+{"instrucao":"O que é quantização Q4?","resposta":"Q4 é uma quantização de 4 bits que reduz o tamanho do modelo em cerca de 75% com pequena perda de qualidade."}
+{"instrucao":"Quando NÃO devo fazer fine-tuning?","resposta":"Não faça fine-tuning se você só precisa de um formato de saída (use Zod) ou conhecimento factual (use RAG)."}

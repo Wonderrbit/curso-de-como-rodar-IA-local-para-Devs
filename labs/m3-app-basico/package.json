@@ -1,0 +1,13 @@
+{
+  "name": "@ia-local/lab-m3-app-basico",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node app.js",
+    "test": "node app.test.js"
+  },
+  "dependencies": {
+    "zod": "^3.23.8"
+  }
+}
