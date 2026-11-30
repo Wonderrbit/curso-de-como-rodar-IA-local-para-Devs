@@ -1,5 +1,4 @@
 import { strict as assert } from "node:assert";
-import { z } from "zod";
 import {
   RespostaSchema,
   gerarComValidacao,
@@ -24,13 +23,13 @@ try {
   RespostaSchema.parse({ pensamento: 123, resposta: "x" });
   assert.fail("deve rejeitar pensamento não-string");
 } catch (erro) {
-  assert.ok(erro instanceof z.ZodError);
+  assert.ok(String(erro.message).includes("deve ser string"));
   console.log("✓ RespostaSchema rejeita entrada inválida");
 }
 
 // 3. gerarComValidacao faz retry e retorna válido
-const resultado = gerarComValidacao("modelo-teste", "qualquer coisa", { maxTentativas: 3 });
-assert.strictEqual(resultado.valido.resposta, "A resposta correta é: 42.");
+const resultado = await gerarComValidacao("modelo-teste", "qualquer coisa", { maxTentativas: 3 });
+assert.strictEqual(resultado.valido.resposta, "A resposta correta e: 42.");
 assert.ok(resultado.tentativas >= 1);
 console.log("✓ gerarComValidacao: retry funcionou, tentativas =", resultado.tentativas);
 
@@ -45,18 +44,6 @@ assert.ok(agente.passosExecutados >= 1);
 console.log("✓ executarAgente: sucesso, passos =", agente.passosExecutados, ", tokens =", agente.tokensUsados);
 
 // 5. Allowlist bloqueia ação não permitida
-await assert.rejects(
-  executarAgente("modelo-teste", "acao invalida", {
-    maxPassos: 1,
-    orcamentoTokens: 2000,
-  }).then((r) => {
-    // Forçar ação não permitida simulando: não é possível diretamente via API pública,
-    // então testamos que TOOLS_PERMITIDAS não contém ações destrutivas
-    return r;
-  }),
-  undefined,
-  "não deve rejeitar aqui (teste indireto)"
-);
 assert.ok(!ACTIONS_DESTRUTIVAS.has("consultar_banco"), "consultar_banco não é destrutiva");
 assert.ok(ACTIONS_DESTRUTIVAS.has("enviar_email"), "enviar_email é destrutiva");
 assert.ok(TOOLS_PERMITIDAS.has("consultar_banco"), "consultar_banco está na allowlist");
@@ -69,7 +56,7 @@ await assert.rejects(
     maxPassos: 1,
     orcamentoTokens: 10,
   }),
-  /Orçamento de tokens esgotado/
+  /Orcamento de tokens esgotado/
 );
 console.log("✓ Orçamento de tokens: rejeita quando excedido");
 

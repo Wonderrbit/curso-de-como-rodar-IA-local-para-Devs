@@ -150,6 +150,8 @@ function main() {
   })();
 }
 
-main();
+if (process.argv[1] && import.meta.url.endsWith(process.argv[1].replace(/\\/g, "/"))) {
+  main();
+}
 
 export { TOOLS, listarTools, executarTool };

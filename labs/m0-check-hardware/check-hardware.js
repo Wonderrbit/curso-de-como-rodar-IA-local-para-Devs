@@ -1,4 +1,25 @@
 import * as os from "os";
+import { execFileSync } from "node:child_process";
+
+function detectarVramNvidia() {
+  try {
+    const saida = execFileSync(
+      "nvidia-smi",
+      ["--query-gpu=name,memory.total,memory.free", "--format=csv,noheader,nounits"],
+      { encoding: "utf8", timeout: 5000 }
+    ).trim();
+    if (!saida) return null;
+    const [nome, totalMB, livreMB] = saida.split(",").map((s) => s.trim());
+    return {
+      gpu: nome,
+      totalGB: (Number(totalMB) / 1024).toFixed(1),
+      livreGB: (Number(livreMB) / 1024).toFixed(1),
+      fonte: "nvidia-smi",
+    };
+  } catch {
+    return null;
+  }
+}
 
 function formatBytes(bytes) {
   if (bytes === 0) return "0 B";
@@ -12,50 +33,53 @@ function detectarVRAM() {
   const totalMem = os.totalmem();
   const freeMem = os.freemem();
   const cpus = os.cpus();
+  const vram = detectarVramNvidia();
   return {
     totalMemGB: (totalMem / (1024 ** 3)).toFixed(1),
     freeMemGB: (freeMem / (1024 ** 3)).toFixed(1),
     cpuCount: cpus.length,
     cpuModel: cpus[0] ? cpus[0].model : "desconhecido",
     plataforma: process.platform,
+    vram,
   };
 }
 
 function recomendarModelo(hardware) {
-  const ram = parseFloat(hardware.totalMemGB);
+  const gb = hardware.vram ? parseFloat(hardware.vram.totalGB) : parseFloat(hardware.totalMemGB);
+  const base = hardware.vram ? "VRAM da GPU" : "RAM do sistema";
 
-  if (ram >= 48) {
+  if (gb >= 48) {
     return {
       modelo: "llama3.1:70b (ou qwen2.5:72b)",
       quantizacao: "Q4_K_M",
-      motivo: "VRAM/RAM suficiente para modelo grande de 70B",
+      motivo: `${base} suficiente para modelo grande de 70B`,
     };
   }
-  if (ram >= 24) {
+  if (gb >= 24) {
     return {
       modelo: "llama3.1:8b (ou qwen2.5:7b / deepseek-coder:6.7b)",
       quantizacao: "Q4_K_M",
-      motivo: "Bom equilíbrio entre qualidade e consumo para desenvolvimento",
+      motivo: `Bom equilíbrio entre qualidade e consumo (${base})`,
     };
   }
-  if (ram >= 16) {
+  if (gb >= 16) {
     return {
       modelo: "llama3.2:3b (ou qwen2.5:3b / phi3.5:3.8b)",
       quantizacao: "Q4_K_M",
-      motivo: "Modelo leve e capaz, roda bem em máquinas com 16 GB de RAM",
+      motivo: `Modelo leve e capaz (${base})`,
     };
   }
-  if (ram >= 8) {
+  if (gb >= 8) {
     return {
       modelo: "llama3.2:1b (ou tinyllama:1.1b)",
       quantizacao: "Q4_K_M",
-      motivo: "Modelo muito leve para máquinas com 8 GB de RAM",
+      motivo: `Modelo muito leve (${base})`,
     };
   }
   return {
     modelo: "tinyllama:1.1b",
     quantizacao: "Q4_K_M",
-    motivo: "Máquina com pouca RAM; use apenas o modelo menor disponível",
+    motivo: `Pouca memória (${base}); use o menor modelo disponível`,
   };
 }
 
@@ -72,6 +96,12 @@ function main() {
   console.log("Núcleos de CPU:", hw.cpuCount);
   console.log("RAM total:", hw.totalMemGB, "GB");
   console.log("RAM livre:", hw.freeMemGB, "GB");
+  if (hw.vram) {
+    console.log("GPU:", hw.vram.gpu);
+    console.log("VRAM total:", hw.vram.totalGB, "GB (via", hw.vram.fonte + ")");
+  } else {
+    console.log("VRAM: não detectada (sem NVIDIA) — usando RAM como base");
+  }
   console.log("");
   console.log("----------------------------------------");
   console.log("  MODELO RECOMENDADO");
