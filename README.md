@@ -28,7 +28,7 @@ Curso pago MASTIGADO para devs que nunca rodaram IA local. Cada módulo: objetiv
 ### Opção A: Docker (mais rápido)
 ```bash
 # 1. Clone o repositório
-git clone https://github.com/Wonderrbit/curso-de-como-rodar-IA-local-para-Devs.git
+git clone <SEU-REPO>
 cd curso-de-como-rodar-IA-local-para-Devs
 
 # 2. Configure as variáveis de ambiente
@@ -46,7 +46,7 @@ curl http://localhost:3333/health
 ### Opção B: pnpm (sem Docker)
 ```bash
 # 1. Clone o repositório
-git clone https://github.com/Wonderbbit/curso-de-como-rodar-IA-local-para-Devs.git
+git clone <SEU-REPO>
 cd curso-de-como-rodar-IA-local-para-Devs
 
 # 2. Configure as variáveis de ambiente
