@@ -4,7 +4,7 @@ window.CONFIG = {
   preco: "R$ 77,00",
 
   // Chave Pix do Asaas (CPF, CNPJ, e-mail, telefone ou chave aleatoria)
-  chavePix: "COLOQUE_AQUI_SUA_CHAVE_PIX",
+  chavePix: "41aa464b-d36f-458c-8fe0-0fa666eabef9",
 
   // Nome do favorecido que aparece no pagamento
   nomeFavorecido: "Aklla Sistemas",
