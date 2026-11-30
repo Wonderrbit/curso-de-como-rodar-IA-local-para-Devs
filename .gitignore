@@ -17,3 +17,4 @@ coverage/
 .vscode/
 __pycache__/
 *.pyc
+"_m5_teste*.txt"  
