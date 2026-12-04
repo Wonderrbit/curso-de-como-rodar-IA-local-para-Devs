@@ -1,3 +1,4 @@
-// Tokens gerados pelo vendedor. Nunca coloque o token em claro aqui.
-// Cada aluno so acessa com o e-mail + token enviados por email.
+// Lista de alunos autorizados (hash de email + hash de token)
+// Em produção, isso vem do backend. Aqui é apenas exemplo vazio.
+// Cada aluno recebe token único por e-mail após pagamento confirmado.
 window.ALUNOS = [];

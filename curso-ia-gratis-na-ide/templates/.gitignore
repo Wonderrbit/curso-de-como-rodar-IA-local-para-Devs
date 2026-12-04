@@ -1,0 +1,12 @@
+# Segredos e arquivos locais
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Dependências e saídas
+node_modules/
+coverage/
+.DS_Store
+Thumbs.db

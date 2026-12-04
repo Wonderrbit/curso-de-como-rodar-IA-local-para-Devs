@@ -1,14 +1,16 @@
-// Configuracao do site - EDITE ESTES VALORES antes de anunciar.
+// Configuracao do site - EDITE ESTES VALORES antes de publicar.
+// Valores abaixo sao apenas exemplos/placeholders.
 window.CONFIG = {
-  // Valor do curso
-  preco: "R$ 77,00",
+  // Valor do curso (exemplo)
+  preco: "R$ XX,XX",
 
   // Chave Pix do Asaas (CPF, CNPJ, e-mail, telefone ou chave aleatoria)
-  chavePix: "41aa464b-d36f-458c-8fe0-0fa666eabef9",
+  // Gere a sua no painel do Asaas: https://app.asaas.com/minha-conta/chaves-pix
+  chavePix: "SUA_CHAVE_PIX_AQUI",
 
   // Nome do favorecido que aparece no pagamento
-  nomeFavorecido: "Aklla Sistemas",
+  nomeFavorecido: "SEU NOME OU EMPRESA",
 
   // E-mail para onde o aluno envia o comprovante (e de onde recebe o token)
-  emailContato: "akllasistemas@gmail.com",
+  emailContato: "seu@email.com",
 };
