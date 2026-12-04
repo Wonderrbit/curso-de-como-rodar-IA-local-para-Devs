@@ -75,10 +75,6 @@ pnpm test
 │   ├── m8-seguranca/
 │   ├── m9-producao/
 │   └── m10-assistente-final/
-├── api/                           # API de pagamentos (Asaas) - usada no curso
-│   ├── src/
-│   ├── tests/
-│   └── .env.example
 ├── site/                          # Landing page (Astro)
 │   ├── src/
 │   └── public/
@@ -87,27 +83,22 @@ pnpm test
 │   ├── ARQUITETURA.md
 │   ├── SEGURANCA.md
 │   └── SKILLS_USADAS.md
-├── docker-compose.yml             # API + Ollama
-├── .env.example                   # Variáveis de ambiente (sem segredos)
+├── .env.example                   # Variáveis de ambiente (exemplo)
 └── README.md                      # Este arquivo
 ```
 
 ---
 
-## 🔐 Variáveis de Ambiente
+## 🔐 Variáveis de Ambiente (Opcional)
 
 ```bash
 cp .env.example .env
-# Edite .env com suas chaves (Asaas, etc.)
+# Edite .env se precisar configurar OLLAMA_URL etc.
 ```
 
-### Principais variáveis
+### Variável útil
 | Variável | Descrição |
 |----------|-----------|
-| `ASAAS_API_KEY` | Chave do Asaas (sandbox/produção) |
-| `ASAAS_WEBHOOK_TOKEN` | Token do webhook Asaas |
-| `DOWNLOAD_SIGNING_SECRET` | Segredo para URLs assinadas (32+ chars) |
-| `ACCESS_TOKEN_SECRET` | Segredo para tokens de acesso (32+ chars) |
 | `OLLAMA_URL` | URL do Ollama (ex: http://localhost:11434) |
 
 ---
@@ -115,7 +106,6 @@ cp .env.example .env
 ## ✅ Checklist de Qualidade
 
 - [ ] Todos os labs têm `pnpm test` passando (11/11)
-- [ ] TypeScript compila sem erros (`pnpm --filter api typecheck`)
 - [ ] Sem segredos no código (API keys, tokens, CPF, emails reais)
 - [ ] `.env` no `.gitignore`
 
