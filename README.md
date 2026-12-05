@@ -75,9 +75,6 @@ pnpm test
 │   ├── m8-seguranca/
 │   ├── m9-producao/
 │   └── m10-assistente-final/
-├── site/                          # Landing page (Astro)
-│   ├── src/
-│   └── public/
 ├── docs/
 │   ├── PENDENCIAS.md
 │   ├── ARQUITETURA.md
